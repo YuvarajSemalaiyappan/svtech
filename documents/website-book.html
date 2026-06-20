@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SV Tech Hub — The Training Handbook</title>
+<meta name="description" content="An interactive flip-book brochure for SV Tech Hub — live IT training across 500+ courses with placement assistance.">
+<style>
+  :root{
+    --bg-1:#1b2440;        /* desk / backdrop */
+    --bg-2:#0e1530;
+    --paper:#fffdf8;
+    --paper-2:#f6f1e6;
+    --ink:#1f2a44;
+    --muted:#65718c;
+    --line:#e8e2d4;
+    --brand:#3b5bff;
+    --brand-2:#0ea5e9;
+    --accent:#7c3aed;
+    --gold:#d8b46a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1200px 600px at 50% -10%,#2b3a6b,transparent),
+      linear-gradient(160deg,var(--bg-1),var(--bg-2));
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ===== Scroll scene ===== */
+  .book-scroll{position:relative}              /* height set by JS = (pages+1)*100vh */
+  .stage{
+    position:sticky;top:0;height:100vh;display:grid;place-items:center;
+    perspective:2400px;overflow:hidden;padding:20px;
+  }
+  .stage::after{ /* soft desk vignette */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(900px 500px at 50% 55%,transparent,rgba(0,0,0,.45));
+  }
+
+  /* ===== The book ===== */
+  .book{
+    position:relative;width:min(960px,94vw);height:min(86vh,650px);
+    transform-style:preserve-3d;
+  }
+  /* faux page-stack thickness on the right */
+  .book::before{
+    content:"";position:absolute;top:6px;bottom:6px;right:-10px;width:14px;
+    background:repeating-linear-gradient(90deg,#efe8d8,#efe8d8 1px,#cfc6b2 2px,#efe8d8 3px);
+    border-radius:0 8px 8px 0;box-shadow:6px 0 18px rgba(0,0,0,.35);
+  }
+  .page{
+    position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+    will-change:transform;border-radius:4px 12px 12px 4px;
+  }
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:inherit;overflow:hidden;
+    background:linear-gradient(135deg,var(--paper),var(--paper-2));
+    box-shadow:0 28px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;
+  }
+  /* binding shadow near the spine (left edge) */
+  .face::before{
+    content:"";position:absolute;top:0;bottom:0;left:0;width:46px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(0,0,0,.16),transparent);
+  }
+  .face.back{
+    transform:rotateY(180deg);
+    background:
+      radial-gradient(420px 420px at 80% 60%,rgba(59,91,255,.05),transparent),
+      linear-gradient(135deg,#fffdf8,#efe9db);
+    align-items:center;justify-content:center;
+  }
+  .back-mark{font-weight:900;font-size:3rem;color:#dcd5c4;letter-spacing:.1em}
+
+  /* ===== Page content ===== */
+  .pg{flex:1;display:flex;flex-direction:column;padding:clamp(26px,4.4vw,58px);overflow:hidden}
+  .pg.center{justify-content:center;align-items:center;text-align:center}
+  .eyebrow{color:var(--brand-2);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;margin-bottom:10px}
+  .pg h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.06;letter-spacing:-.02em}
+  .pg h2{font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.12;margin-bottom:6px}
+  .grad{background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pg p{color:var(--muted)}
+  .lead{font-size:clamp(1rem,1.6vw,1.12rem);margin:16px 0 22px;max-width:70%}
+  .rule{width:62px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--brand-2));margin:14px 0}
+
+  .btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;font-size:.95rem;
+    background:linear-gradient(90deg,var(--brand),var(--accent));color:#fff;box-shadow:0 10px 24px rgba(59,91,255,.35)}
+
+  /* feature list */
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .feat .it{display:flex;gap:12px;align-items:flex-start}
+  .feat .ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.2rem;background:rgba(59,91,255,.1)}
+  .feat h4{font-size:1rem;margin-bottom:2px}
+  .feat p{font-size:.86rem}
+
+  /* stats row */
+  .stats{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap}
+  .stats .n{font-size:1.9rem;font-weight:800}
+  .stats .l{font-size:.8rem;color:var(--muted)}
+
+  /* course chips */
+  .cat{margin-top:14px}
+  .cat h5{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--brand);margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.82rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+
+  /* testimonials */
+  .quote{border-left:4px solid var(--brand);padding:6px 0 6px 16px;margin:14px 0}
+  .quote p{color:var(--ink);font-style:italic;font-size:.96rem}
+  .quote .by{color:var(--muted);font-style:normal;font-size:.82rem;margin-top:6px;font-weight:600}
+
+  /* contact */
+  .locs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+  .loc{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+  .loc h4{font-size:.95rem;margin-bottom:4px}
+  .loc p{font-size:.82rem}
+
+  .pageno{position:absolute;bottom:16px;right:24px;font-size:.78rem;color:#b9b09a;font-weight:600}
+  .pageno.l{right:auto;left:24px}
+
+  /* ===== UI: hint + nav ===== */
+  .hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;
+    color:#dfe6ff;font-size:.85rem;display:flex;align-items:center;gap:8px;
+    background:rgba(20,28,56,.6);backdrop-filter:blur(8px);padding:9px 16px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.12)}
+  .hint .arw{animation:bob 1.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  .nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px}
+  .nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+    background:rgba(20,28,56,.6);backdrop-filter:blur(8px);color:#fff;font-size:1.2rem;cursor:pointer;transition:.2s}
+  .nav button:hover{background:var(--brand)}
+  .brandbar{position:fixed;top:16px;left:22px;z-index:40;display:flex;align-items:center;gap:10px;color:#fff;font-weight:800}
+  .brandbar .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#06112b;font-weight:900}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--accent))}
+
+  @media (max-width:680px){
+    .lead{max-width:100%}
+    .feat,.locs{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .page{transition:none}
+  }
+
+  /* ===== Chatbot (reused demo widget) ===== */
+  .chat-fab{position:fixed;right:22px;bottom:22px;z-index:90;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:1.6rem;display:grid;place-items:center;box-shadow:0 14px 34px rgba(59,91,255,.5)}
+  .chat-panel{position:fixed;right:22px;bottom:92px;z-index:91;width:350px;max-width:calc(100vw - 32px);height:500px;max-height:calc(100vh - 130px);
+    display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .chat-panel.open{display:flex}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:14px;background:linear-gradient(120deg,var(--brand),var(--accent));color:#fff}
+  .chat-head .av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:1.2rem}
+  .chat-head .nm{font-weight:700;line-height:1.1;font-size:.95rem}
+  .chat-head .st{font-size:.74rem;opacity:.9}
+  .chat-head .x{margin-left:auto;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+  .chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f6f7fb}
+  .msg-row{display:flex;max-width:86%}
+  .msg-row.user{align-self:flex-end;justify-content:flex-end}
+  .bubble{padding:9px 13px;border-radius:14px;font-size:.9rem}
+  .bot .bubble{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .user .bubble{background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;border-bottom-right-radius:4px}
+  .quick{display:flex;flex-wrap:wrap;gap:7px;padding:9px 12px;border-top:1px solid var(--line);background:#fff}
+  .quick button{font-size:.78rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .quick button:hover{color:var(--brand);border-color:var(--brand)}
+  .chat-input{display:flex;gap:8px;padding:11px 12px;border-top:1px solid var(--line);background:#fff}
+  .chat-input input{flex:1;padding:10px 13px;background:#f4f7fc;border:1px solid var(--line);border-radius:999px;font-size:.88rem}
+  .chat-input button{border:none;width:40px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:1rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="brandbar"><span class="mark">SV</span> SV Tech Hub</div>
+
+<div class="book-scroll" id="bookScroll">
+  <div class="stage">
+    <div class="book" id="book">
+
+      <!-- PAGE 1 — COVER -->
+      <div class="page" data-page>
+        <div class="face front">
+          <div class="pg center">
+            <div class="eyebrow">The Training Handbook</div>
+            <h1>Master <span class="grad">in-demand<br>IT skills</span></h1>
+            <div class="rule" style="margin:18px auto"></div>
+            <p class="lead" style="text-align:center;max-width:80%">Live, instructor-led training across 500+ courses — with on-job support &amp; placement assistance. Turn the page to begin.</p>
+            <a href="#" class="btn" data-next>Open the book ▸</a>
+          </div>
+          <span class="pageno">SV Tech Hub</span>
+        </div>
+        <div class="face back"><div class="back-mark">SV</div></div>
+      </div>
+
+      <!-- PAGE 2 — WHY US -->
+      <div class="page" data-page>
+        <div class="face front">
+          <div class="pg">
+            <div class="eyebrow">Chapter 1 — Why learn with us</div>
+            <h2>Everything you need to <span class="grad">get job-ready</span></h2>
+            <div class="rule"></div>
+            <div class="feat">
+              <div class="it"><div class="ic">👨‍🏫</div><div><h4>Expert trainers</h4><p>Instructors with 10+ years of real-time industry experience.</p></div></div>
+              <div class="it"><div class="ic">💻</div><div><h4>Online &amp; classroom</h4><p>Flexible timings — learn live, anytime, anywhere.</p></div></div>
+              <div class="it"><div class="ic">🧩</div><div><h4>Live projects</h4><p>Graduate with practical, demonstrable experience.</p></div></div>
+              <div class="it"><div class="ic">🤝</div><div><h4>Placement help</h4><p>Dedicated cell with 50+ hiring partners worldwide.</p></div></div>
+            </div>
+            <div class="stats">
+              <div><div class="n grad">500+</div><div class="l">Courses</div></div>
+              <div><div class="n grad">50K+</div><div class="l">Trainees</div></div>
+              <div><div class="n grad">95%</div><div class="l">Positive feedback</div></div>
+              <div><div class="n grad">24/7</div><div class="l">Support</div></div>
+            </div>
+          </div>
+          <span class="pageno">2</span>
+        </div>
+        <div class="face back"><div class="back-mark">SV</div></div>
+      </div>
+
+      <!-- PAGE 3 — COURSES -->
+      <div class="page" data-page>
+        <div class="face front">
+          <div class="pg">
+            <div class="eyebrow">Chapter 2 — The Catalog</div>
+            <h2>500+ courses, taught <span class="grad">live</span></h2>
+            <div class="rule"></div>
+            <div class="cat"><h5>Cloud &amp; DevOps</h5><div class="chips">
+              <span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Google Cloud</span><span class="chip">DevOps</span><span class="chip">VMware</span><span class="chip">Linux</span><span class="chip">SCCM</span></div></div>
+            <div class="cat"><h5>Data &amp; Analytics</h5><div class="chips">
+              <span class="chip">Data Science</span><span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">SAS</span><span class="chip">Ab Initio</span><span class="chip">Splunk</span></div></div>
+            <div class="cat"><h5>Enterprise</h5><div class="chips">
+              <span class="chip">Salesforce</span><span class="chip">ServiceNow</span><span class="chip">Guidewire</span><span class="chip">Pega</span><span class="chip">MuleSoft</span><span class="chip">SAP Hybris</span><span class="chip">Adobe AEM</span></div></div>
+            <div class="cat"><h5>Development &amp; Testing</h5><div class="chips">
+              <span class="chip">Java</span><span class="chip">Python</span><span class="chip">.NET</span><span class="chip">Selenium</span><span class="chip">Scrum Master</span><span class="chip">Ethical Hacking</span></div></div>
+          </div>
+          <span class="pageno">3</span>
+        </div>
+        <div class="face back"><div class="back-mark">SV</div></div>
+      </div>
+
+      <!-- PAGE 4 — TESTIMONIALS -->
+      <div class="page" data-page>
+        <div class="face front">
+          <div class="pg">
+            <div class="eyebrow">Chapter 3 — Success Stories</div>
+            <h2>Trusted by <span class="grad">50,000+ learners</span></h2>
+            <div class="rule"></div>
+            <div class="quote"><p>"The trainers explained real-time scenarios. I landed a role in the USA within months of finishing the course."</p><div class="by">— Ravi K., Cloud Engineer, USA</div></div>
+            <div class="quote"><p>"Structured, professional and supportive. The live projects gave me the confidence to switch into Data Science."</p><div class="by">— Priya S., Data Analyst</div></div>
+            <div class="quote"><p>"On-job support was a game-changer — whenever I was stuck at work, an expert guided me through it."</p><div class="by">— Ahmed N., Salesforce Consultant, Dubai</div></div>
+          </div>
+          <span class="pageno">4</span>
+        </div>
+        <div class="face back"><div class="back-mark">SV</div></div>
+      </div>
+
+      <!-- PAGE 5 — ON-JOB + DEMO -->
+      <div class="page" data-page>
+        <div class="face front">
+          <div class="pg center">
+            <div class="eyebrow">Chapter 4 — Beyond the classroom</div>
+            <h2>On-job support &amp; a <span class="grad">free demo</span></h2>
+            <div class="rule" style="margin:14px auto"></div>
+            <p class="lead" style="text-align:center;max-width:80%">Already placed but stuck on a real task? Our experts provide on-demand, project-level help. New here? Book a free demo class and meet your trainer first.</p>
+            <a href="#" class="btn" data-next>Book a free demo ▸</a>
+          </div>
+          <span class="pageno">5</span>
+        </div>
+        <div class="face back"><div class="back-mark">SV</div></div>
+      </div>
+
+      <!-- PAGE 6 — CONTACT / BACK COVER -->
+      <div class="page" data-page>
+        <div class="face front">
+          <div class="pg">
+            <div class="eyebrow">Get in touch</div>
+            <h2>Reach us <span class="grad">anywhere, anytime</span></h2>
+            <div class="rule"></div>
+            <div class="locs">
+              <div class="loc"><h4>🇮🇳 India</h4><p>Hyderabad</p><p>📞 +91-9441803173</p><p>✉️ info@sktrainings.com</p></div>
+              <div class="loc"><h4>🇺🇸 USA</h4><p>Irving, Texas</p><p>📞 +1-909-440-6102</p><p>✉️ info.svtechhub@gmail.com</p></div>
+              <div class="loc"><h4>🇨🇦 Canada</h4><p>Markham, ON</p><p>📞 +1-909-440-6102</p><p>✉️ support@svtechhub.com</p></div>
+            </div>
+            <p style="margin-top:22px;font-size:.85rem">We respond 24/7 on call &amp; WhatsApp. <b>SV Tech Hub · SK Trainings</b> — your one-stop solution for IT course training.</p>
+          </div>
+          <span class="pageno">6</span>
+        </div>
+        <div class="face back"><div class="back-mark">SV</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="hint"><span class="arw">⌄</span> Scroll to turn the page</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous page">▲</button>
+  <button id="next" aria-label="Next page">▼</button>
+</div>
+
+<!-- Chatbot -->
+<button class="chat-fab" id="chatFab" aria-label="Open chat">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head"><div class="av">🤖</div><div><div class="nm">SV Assistant</div><div class="st">● Online</div></div><button class="x" id="chatClose">×</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick" id="chatQuick">
+    <button data-q="What courses do you offer?">📚 Courses</button>
+    <button data-q="Do you provide placement?">🤝 Placement</button>
+    <button data-q="I want a free demo">🎓 Free demo</button>
+    <button data-q="How do I contact you?">📞 Contact</button>
+  </div>
+  <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Type a message…" autocomplete="off"><button type="submit">➤</button></form>
+</div>
+
+<script>
+  // ===== Scroll-driven page turning =====
+  const scrollEl = document.getElementById('bookScroll');
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const N = pages.length;
+  // give scroll room: one viewport of scroll per page turn, plus one to settle
+  scrollEl.style.height = ((N + 1) * 100) + 'vh';
+
+  function render(){
+    const top = scrollEl.offsetTop;
+    const per = window.innerHeight;                 // scroll distance per page turn
+    const scrolled = window.scrollY - top;
+    pages.forEach((pg,i)=>{
+      let local = (scrolled - i*per)/per;           // 0 = flat, 1 = fully turned
+      local = Math.max(0, Math.min(1, local));
+      const angle = local * -180;                   // turn to the left
+      pg.style.transform = 'rotateY('+angle+'deg)';
+      // stacking: un-turned pages keep natural order (page 0 on top);
+      // once a page passes the halfway point it drops onto the left stack
+      pg.style.zIndex = local < 0.5 ? (1000 - i) : (100 + i);
+    });
+    // top progress bar
+    const max = scrollEl.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (max>0 ? (window.scrollY/max)*100 : 0) + '%';
+    // hide the hint once the user starts
+    document.querySelector('.hint').style.opacity = scrolled > per*0.4 ? 0 : 1;
+  }
+  window.addEventListener('scroll', render, {passive:true});
+  window.addEventListener('resize', render);
+  render();
+
+  // Nav buttons + "Open the book" / "Book a demo" links jump one page
+  function currentPage(){
+    return Math.round((window.scrollY - scrollEl.offsetTop)/window.innerHeight);
+  }
+  function goTo(p){
+    p = Math.max(0, Math.min(N, p));
+    window.scrollTo({top: scrollEl.offsetTop + p*window.innerHeight, behavior:'smooth'});
+  }
+  document.getElementById('next').onclick = ()=>goTo(currentPage()+1);
+  document.getElementById('prev').onclick = ()=>goTo(currentPage()-1);
+  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();goTo(currentPage()+1)}));
+
+  // ===== Chatbot (rule-based demo) =====
+  const fab=document.getElementById('chatFab'),panel=document.getElementById('chatPanel'),
+        body=document.getElementById('chatBody'),form=document.getElementById('chatForm'),
+        text=document.getElementById('chatText'),quick=document.getElementById('chatQuick');
+  let greeted=false;
+  fab.onclick=()=>{panel.classList.toggle('open');if(!greeted&&panel.classList.contains('open')){greeted=true;botSay("👋 Hi! I'm the SV Tech Hub assistant. Ask me about courses, placement or a free demo.");}text.focus();};
+  document.getElementById('chatClose').onclick=()=>panel.classList.remove('open');
+  function addRow(who,html){const r=document.createElement('div');r.className='msg-row '+who;r.innerHTML='<div class="bubble">'+html+'</div>';body.appendChild(r);body.scrollTop=body.scrollHeight;}
+  function botSay(html){setTimeout(()=>addRow('bot',html),400);}
+  function reply(q){const m=q.toLowerCase();
+    if(/course|learn|train|class/.test(m))return"We offer 500+ live IT courses 🎯 — AWS, Azure, Data Science, DevOps, Salesforce, Guidewire, Pega, Java, Python & more.";
+    if(/place|job|hire|career/.test(m))return"Yes! Dedicated placement cell 🤝 with 50+ hiring partners across the USA, India & Canada, plus on-job support.";
+    if(/demo|trial|free/.test(m))return"Great! 🎓 Share your name, course & phone and we'll confirm your free demo slot. Call +91-9441803173.";
+    if(/contact|call|phone|email|reach/.test(m))return"📞 India: +91-9441803173 · USA/Canada: +1-909-440-6102 · ✉️ info@sktrainings.com (24/7).";
+    if(/hi|hello|hey/.test(m))return"Hello! 😊 Courses, placement or a free demo — what would you like to know?";
+    return"Thanks! 🙏 Call +91-9441803173 or ask about courses, placement or a free demo. (Demo assistant.)";}
+  function send(q){addRow('user',q.replace(/</g,'&lt;'));botSay(reply(q));}
+  form.addEventListener('submit',e=>{e.preventDefault();const q=text.value.trim();if(!q)return;text.value='';send(q);});
+  quick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.dataset.q);});
+</script>
+</body>
+</html>

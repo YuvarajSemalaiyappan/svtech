@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SV Tech Hub — Master In-Demand IT Skills</title>
+<meta name="description" content="Live, instructor-led IT training across 500+ courses — Cloud, Data Science, DevOps, Salesforce, Guidewire and more. Online + classroom, with on-job support and placement assistance.">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-2:#f4f7fc;
+    --card:#ffffff;
+    --line:#e6ebf3;
+    --text:#0f172a;
+    --muted:#5b6b86;
+    --brand:#3b5bff;
+    --brand-2:#0ea5e9;
+    --accent:#7c3aed;
+    --radius:16px;
+    --max:1140px;
+    --shadow:0 10px 30px rgba(20,40,90,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+
+  /* ===== Scroll-reveal animations ===== */
+  [data-reveal]{opacity:0;transform:translateY(34px);
+    transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  [data-reveal="left"]{transform:translateX(-44px)}
+  [data-reveal="right"]{transform:translateX(44px)}
+  [data-reveal="zoom"]{transform:scale(.92)}
+  [data-reveal].in{opacity:1;transform:none}
+  /* stagger children (cards inside a grid) */
+  [data-stagger]>*{opacity:0;transform:translateY(28px);
+    transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+  [data-stagger].in>*{opacity:1;transform:none}
+  [data-stagger].in>*:nth-child(1){transition-delay:.05s}
+  [data-stagger].in>*:nth-child(2){transition-delay:.12s}
+  [data-stagger].in>*:nth-child(3){transition-delay:.19s}
+  [data-stagger].in>*:nth-child(4){transition-delay:.26s}
+  [data-stagger].in>*:nth-child(5){transition-delay:.33s}
+  [data-stagger].in>*:nth-child(6){transition-delay:.40s}
+  [data-stagger].in>*:nth-child(7){transition-delay:.47s}
+  [data-stagger].in>*:nth-child(8){transition-delay:.54s}
+
+  /* scroll progress bar (top) */
+  .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--accent));transition:width .1s linear}
+
+  /* count-up number pop */
+  .stat.in .num{animation:pop .6s ease both}
+  @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+  /* gentle floating hero card */
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  @media (prefers-reduced-motion:reduce){
+    [data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important}
+    .hero-card{animation:none!important}
+  }
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .grad-text{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{
+    display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;
+    border:1px solid transparent;transition:.2s transform,.2s box-shadow;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(90deg,var(--brand),var(--accent));color:#fff;box-shadow:0 10px 30px rgba(108,140,255,.35)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:#fff}
+  section{padding:84px 0}
+  .eyebrow{color:var(--brand-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  h2.title{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:10px 0 14px;line-height:1.15}
+  .sub{color:var(--muted);max-width:640px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(255,255,255,.82);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#06112b;font-weight:900}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--muted);font-weight:500;font-size:.95rem;transition:.2s}
+  .nav-links a:hover{color:var(--text)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 12px;font-size:1.1rem}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:96px 0 70px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(700px 360px at 80% -10%,rgba(168,85,247,.25),transparent),
+    radial-gradient(600px 360px at 5% 20%,rgba(34,211,238,.18),transparent);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.02em}
+  .hero p.lead{color:var(--muted);font-size:1.12rem;margin:20px 0 30px;max-width:560px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .pill{font-size:.82rem;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px;background:var(--bg-2)}
+  .hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+  .hero-card h3{font-size:1.05rem;margin-bottom:16px}
+  .demo-field{width:100%;padding:12px 14px;margin-bottom:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:.95rem}
+  .demo-field::placeholder{color:#94a3b8}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;box-shadow:var(--shadow)}
+  .stat .num{font-size:2rem;font-weight:800}
+  .stat .lbl{color:var(--muted);font-size:.9rem}
+
+  /* Features */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.2s;box-shadow:var(--shadow)}
+  .feature:hover{transform:translateY(-4px);border-color:rgba(59,91,255,.45);box-shadow:0 16px 36px rgba(20,40,90,.12)}
+  .feature .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px;background:rgba(59,91,255,.12)}
+  .feature h4{font-size:1.1rem;margin-bottom:8px}
+  .feature p{color:var(--muted);font-size:.95rem}
+
+  /* Courses */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 26px}
+  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-weight:600;font-size:.9rem;transition:.2s}
+  .tab.active{background:linear-gradient(90deg,var(--brand),var(--accent));color:#fff;border-color:transparent}
+  .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:.2s;box-shadow:var(--shadow)}
+  .course:hover{transform:translateY(-3px);border-color:var(--brand-2)}
+  .course .cat{font-size:.72rem;color:var(--brand-2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .course h5{font-size:1rem}
+  .course .meta{color:var(--muted);font-size:.82rem;margin-top:auto}
+  .hidden{display:none}
+
+  /* Testimonials */
+  .grid-3.testi .feature p{font-style:italic}
+  .who{display:flex;align-items:center;gap:12px;margin-top:16px}
+  .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-weight:800;color:#06112b}
+  .who .nm{font-weight:700;font-size:.92rem}
+  .who .rl{color:var(--muted);font-size:.8rem}
+
+  /* CTA band */
+  .band{background:linear-gradient(120deg,rgba(108,140,255,.18),rgba(34,211,238,.12));border:1px solid var(--line);border-radius:24px;padding:48px;text-align:center}
+  .band h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .loc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .loc h4{margin-bottom:6px}
+  .loc p{color:var(--muted);font-size:.92rem}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:48px 0 28px;background:var(--bg-2)}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+  footer h5{font-size:.95rem;margin-bottom:14px}
+  footer a{display:block;color:var(--muted);font-size:.9rem;margin-bottom:8px;transition:.2s}
+  footer a:hover{color:var(--text)}
+  .copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:1fr}
+    .courses{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .menu-btn{display:block}
+  }
+  @media (max-width:560px){
+    .courses{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+  }
+
+  /* ===== Chatbot widget ===== */
+  .chat-fab{
+    position:fixed;right:22px;bottom:22px;z-index:90;
+    width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    color:#fff;font-size:1.7rem;display:grid;place-items:center;
+    box-shadow:0 14px 34px rgba(108,140,255,.5);transition:.25s transform;
+  }
+  .chat-fab:hover{transform:scale(1.08)}
+  .chat-fab .dot{position:absolute;top:4px;right:6px;width:13px;height:13px;border-radius:50%;background:#22d3ee;border:2px solid var(--bg)}
+  .chat-panel{
+    position:fixed;right:22px;bottom:96px;z-index:91;width:360px;max-width:calc(100vw - 32px);
+    height:520px;max-height:calc(100vh - 130px);display:none;flex-direction:column;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.55);
+  }
+  .chat-panel.open{display:flex;animation:rise .25s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:16px;background:linear-gradient(120deg,var(--brand),var(--accent));color:#fff}
+  .chat-head .av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:1.3rem}
+  .chat-head .nm{font-weight:700;line-height:1.2}
+  .chat-head .st{font-size:.78rem;opacity:.9}
+  .chat-head .x{margin-left:auto;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;opacity:.85}
+  .chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+  .msg-row{display:flex;max-width:85%}
+  .msg-row.bot{align-self:flex-start}
+  .msg-row.user{align-self:flex-end;justify-content:flex-end}
+  .bubble{padding:10px 14px;border-radius:14px;font-size:.92rem;line-height:1.45}
+  .bot .bubble{background:var(--bg-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .user .bubble{background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;border-bottom-right-radius:4px}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg-2)}
+  .quick button{font-size:.8rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:.2s}
+  .quick button:hover{color:var(--brand);border-color:var(--brand)}
+  .chat-input{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:#fff}
+  .chat-input input{flex:1;padding:11px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:.9rem}
+  .chat-input input::placeholder{color:#94a3b8}
+  .chat-input button{border:none;width:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:1.1rem;cursor:pointer}
+  .typing .bubble{display:inline-flex;gap:4px}
+  .typing .bubble span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+  .typing .bubble span:nth-child(2){animation-delay:.2s}
+  .typing .bubble span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  @media (max-width:560px){
+    .chat-panel{right:10px;left:10px;width:auto;bottom:90px}
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="mark">SV</span> SV Tech Hub</div>
+    <nav class="nav-links">
+      <a href="#courses">Courses</a>
+      <a href="#features">Why Us</a>
+      <a href="#support">On-Job Support</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#demo" class="btn btn-primary" style="padding:9px 20px">Free Demo</a>
+    </nav>
+    <button class="menu-btn" onclick="document.querySelector('.nav-links').style.display='flex';">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div data-reveal="left">
+      <span class="eyebrow">One-stop solution for IT training</span>
+      <h1>Master <span class="grad-text">in-demand IT skills</span> & launch your career.</h1>
+      <p class="lead">Live, instructor-led training from real-time industry experts across 500+ courses — Cloud, Data Science, DevOps, Salesforce, Guidewire and more. Online &amp; classroom, with on-job support and placement assistance.</p>
+      <div class="hero-cta">
+        <a href="#demo" class="btn btn-primary">Register for Free Demo</a>
+        <a href="#courses" class="btn btn-ghost">Explore Courses</a>
+      </div>
+      <div class="pill-row">
+        <span class="pill">✅ 50,000+ trainees</span>
+        <span class="pill">⭐ 95% positive feedback</span>
+        <span class="pill">🌍 India · USA · Canada</span>
+        <span class="pill">🕘 24/7 support</span>
+      </div>
+    </div>
+    <div class="hero-card" id="demo" data-reveal="right" style="animation:float 6s ease-in-out infinite">
+      <h3>🎓 Book your free demo class</h3>
+      <form onsubmit="event.preventDefault();this.querySelector('.msg').style.display='block';">
+        <input class="demo-field" placeholder="Full name" required>
+        <input class="demo-field" type="email" placeholder="Email address" required>
+        <input class="demo-field" type="tel" placeholder="Phone / WhatsApp" required>
+        <input class="demo-field" placeholder="Course you're interested in" required>
+        <button class="btn btn-primary" style="width:100%">Get Free Demo</button>
+        <p class="msg" style="display:none;color:var(--brand-2);margin-top:12px;font-size:.9rem">✅ Thanks! Our team will reach out shortly.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="wrap">
+    <div class="stats" data-stagger>
+      <div class="stat"><div class="num grad-text" data-count="500" data-suffix="+">0</div><div class="lbl">Courses</div></div>
+      <div class="stat"><div class="num grad-text" data-count="50" data-suffix="K+">0</div><div class="lbl">Trainees</div></div>
+      <div class="stat"><div class="num grad-text" data-count="50" data-suffix="+">0</div><div class="lbl">Hiring partners</div></div>
+      <div class="stat"><div class="num grad-text">24/7</div><div class="lbl">Support</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Why learn with us</span>
+    <h2 class="title" data-reveal>Everything you need to get job-ready</h2>
+    <p class="sub" data-reveal>From expert-led live classes to real projects and placement help — built for career changers, fresh graduates and working professionals.</p>
+    <div class="grid-3" data-stagger>
+      <div class="feature"><div class="ico">👨‍🏫</div><h4>Industry expert trainers</h4><p>Learn from instructors with 10+ years of real-time industry experience and hands-on project knowledge.</p></div>
+      <div class="feature"><div class="ico">💻</div><h4>Online &amp; classroom</h4><p>Flexible timings — attend live virtual classes anytime, anywhere, or join in-person sessions.</p></div>
+      <div class="feature"><div class="ico">🧩</div><h4>Live projects</h4><p>Apply your skills on real-time projects so you graduate with practical, demonstrable experience.</p></div>
+      <div class="feature"><div class="ico">🤝</div><h4>Placement assistance</h4><p>Dedicated placement cell with 50+ hiring partners across the USA, India and Canada.</p></div>
+      <div class="feature"><div class="ico">🛠️</div><h4>On-job support</h4><p>Ongoing guidance after you're hired to help you succeed in your real-world role.</p></div>
+      <div class="feature"><div class="ico">🏢</div><h4>Corporate training</h4><p>Customized upskilling programs for teams and enterprises, delivered on your schedule.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" style="background:var(--bg-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>500+ courses</span>
+    <h2 class="title" data-reveal>Explore our course catalog</h2>
+    <p class="sub" data-reveal>Trending and popular IT technologies, all taught live by working professionals.</p>
+
+    <div class="tabs" data-reveal>
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="cloud">Cloud &amp; DevOps</button>
+      <button class="tab" data-cat="data">Data &amp; Analytics</button>
+      <button class="tab" data-cat="enterprise">Enterprise</button>
+      <button class="tab" data-cat="dev">Development</button>
+      <button class="tab" data-cat="security">Security &amp; Testing</button>
+    </div>
+
+    <div class="courses" id="courseGrid" data-stagger>
+      <!-- Cloud & DevOps -->
+      <div class="course" data-cat="cloud"><span class="cat">Cloud</span><h5>AWS</h5><span class="meta">Live · Certification</span></div>
+      <div class="course" data-cat="cloud"><span class="cat">Cloud</span><h5>Microsoft Azure</h5><span class="meta">Live · Certification</span></div>
+      <div class="course" data-cat="cloud"><span class="cat">Cloud</span><h5>Google Cloud</h5><span class="meta">Live · Certification</span></div>
+      <div class="course" data-cat="cloud"><span class="cat">DevOps</span><h5>DevOps</h5><span class="meta">Live · Projects</span></div>
+      <div class="course" data-cat="cloud"><span class="cat">Infra</span><h5>VMware vSphere</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="cloud"><span class="cat">Infra</span><h5>Linux Administration</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="cloud"><span class="cat">Infra</span><h5>SCCM</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="cloud"><span class="cat">Network</span><h5>CCNA R&amp;S</h5><span class="meta">Live · Certification</span></div>
+      <!-- Data -->
+      <div class="course" data-cat="data"><span class="cat">Data</span><h5>Data Science</h5><span class="meta">Live · Projects</span></div>
+      <div class="course" data-cat="data"><span class="cat">BI</span><h5>Tableau</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="data"><span class="cat">BI</span><h5>Power BI</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="data"><span class="cat">Analytics</span><h5>SAS</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="data"><span class="cat">ETL</span><h5>Ab Initio</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="data"><span class="cat">Ops</span><h5>Splunk</h5><span class="meta">Live</span></div>
+      <!-- Enterprise -->
+      <div class="course" data-cat="enterprise"><span class="cat">CRM</span><h5>Salesforce</h5><span class="meta">Live · Certification</span></div>
+      <div class="course" data-cat="enterprise"><span class="cat">ITSM</span><h5>ServiceNow</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="enterprise"><span class="cat">Insurance</span><h5>Guidewire</h5><span class="meta">Live · Trending</span></div>
+      <div class="course" data-cat="enterprise"><span class="cat">BPM</span><h5>Pega</h5><span class="meta">Live · Trending</span></div>
+      <div class="course" data-cat="enterprise"><span class="cat">Integration</span><h5>MuleSoft</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="enterprise"><span class="cat">Commerce</span><h5>SAP Hybris</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="enterprise"><span class="cat">ERP</span><h5>Oracle Fusion HCM</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="enterprise"><span class="cat">CMS</span><h5>Adobe AEM</h5><span class="meta">Live</span></div>
+      <!-- Dev -->
+      <div class="course" data-cat="dev"><span class="cat">Dev</span><h5>Java</h5><span class="meta">Live · Projects</span></div>
+      <div class="course" data-cat="dev"><span class="cat">Dev</span><h5>Python (Django)</h5><span class="meta">Live · Trending</span></div>
+      <div class="course" data-cat="dev"><span class="cat">Dev</span><h5>.NET</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="dev"><span class="cat">Dev</span><h5>PHP</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="dev"><span class="cat">Frontend</span><h5>UI Developer</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="dev"><span class="cat">DB</span><h5>Oracle SQL / PL-SQL</h5><span class="meta">Live</span></div>
+      <!-- Security & Testing -->
+      <div class="course" data-cat="security"><span class="cat">Security</span><h5>Ethical &amp; Web-App Hacking</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="security"><span class="cat">Security</span><h5>CyberArk</h5><span class="meta">Live</span></div>
+      <div class="course" data-cat="security"><span class="cat">Testing</span><h5>Selenium</h5><span class="meta">Live · Projects</span></div>
+      <div class="course" data-cat="security"><span class="cat">Agile</span><h5>Agile Scrum Master</h5><span class="meta">Live · Certification</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ON-JOB SUPPORT -->
+<section id="support">
+  <div class="wrap">
+    <div class="band" data-reveal="zoom">
+      <span class="eyebrow">Beyond the classroom</span>
+      <h2>On-job support when you need it most</h2>
+      <p class="sub" style="margin:0 auto 24px">Already placed but stuck on a real task? Our experts provide on-demand, project-level support so you can deliver with confidence.</p>
+      <a href="#contact" class="btn btn-primary">Talk to an expert</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--bg-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Success stories</span>
+    <h2 class="title" data-reveal>Trusted by 50,000+ learners worldwide</h2>
+    <div class="grid-3 testi" data-stagger>
+      <div class="feature"><p>"The trainers were industry professionals who explained real-time scenarios. I landed a role in the USA within months of completing the course."</p><div class="who"><div class="ava">R</div><div><div class="nm">Ravi K.</div><div class="rl">Cloud Engineer, USA</div></div></div></div>
+      <div class="feature"><p>"Structured, professional and supportive. The live projects gave me the confidence to clear interviews and switch into Data Science."</p><div class="who"><div class="ava">P</div><div><div class="nm">Priya S.</div><div class="rl">Data Analyst</div></div></div></div>
+      <div class="feature"><p>"On-job support was a game-changer. Whenever I was stuck at work, an expert guided me through it. Highly recommend."</p><div class="who"><div class="ava">A</div><div><div class="nm">Ahmed N.</div><div class="rl">Salesforce Consultant, Dubai</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Get in touch</span>
+    <h2 class="title" data-reveal>Reach us anywhere, anytime</h2>
+    <p class="sub" data-reveal>Call or WhatsApp us, or drop an email — our team responds 24/7.</p>
+    <div class="contact-grid" data-stagger>
+      <div class="loc">
+        <h4>🇮🇳 India — Hyderabad</h4>
+        <p>Plot 111, Road 6, Subhodaya Colony</p>
+        <p>📞 <a href="tel:+919441803173">+91-9441803173</a></p>
+        <p>✉️ <a href="mailto:info@sktrainings.com">info@sktrainings.com</a></p>
+      </div>
+      <div class="loc">
+        <h4>🇺🇸 USA — Irving, Texas</h4>
+        <p>3317 Finley Road, Suite 253</p>
+        <p>📞 <a href="tel:+19094406102">+1-909-440-6102</a></p>
+        <p>✉️ <a href="mailto:info.svtechhub@gmail.com">info.svtechhub@gmail.com</a></p>
+      </div>
+      <div class="loc">
+        <h4>🇨🇦 Canada — Markham, ON</h4>
+        <p>7050 Woodbine Ave #306</p>
+        <p>📞 <a href="tel:+19094406102">+1-909-440-6102</a></p>
+        <p>✉️ <a href="mailto:support@svtechhub.com">support@svtechhub.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px"><span class="mark">SV</span> SV Tech Hub</div>
+        <p style="color:var(--muted);font-size:.9rem;max-width:300px">Your one-stop solution for IT course training — live, expert-led, with on-job support and placement assistance across the globe.</p>
+      </div>
+      <div>
+        <h5>Courses</h5>
+        <a href="#courses">Cloud &amp; DevOps</a>
+        <a href="#courses">Data &amp; Analytics</a>
+        <a href="#courses">Enterprise Apps</a>
+        <a href="#courses">Development</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#features">Why Us</a>
+        <a href="#support">On-Job Support</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h5>Get started</h5>
+        <a href="#demo">Free Demo</a>
+        <a href="#contact">Corporate Training</a>
+        <a href="tel:+919441803173">📞 +91-9441803173</a>
+        <a href="tel:+19094406102">📞 +1-909-440-6102</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 SV Tech Hub · SK Trainings. All rights reserved. · Built as a sample combined website.</div>
+  </div>
+</footer>
+
+<!-- ===== CHATBOT WIDGET (demo) ===== -->
+<button class="chat-fab" id="chatFab" aria-label="Open chat">💬<span class="dot"></span></button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="SV Tech Hub assistant">
+  <div class="chat-head">
+    <div class="av">🤖</div>
+    <div>
+      <div class="nm">SV Assistant</div>
+      <div class="st">● Online · typically replies instantly</div>
+    </div>
+    <button class="x" id="chatClose" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick" id="chatQuick">
+    <button data-q="What courses do you offer?">📚 Courses</button>
+    <button data-q="What are the fees?">💰 Fees</button>
+    <button data-q="Do you provide placement?">🤝 Placement</button>
+    <button data-q="I want a free demo">🎓 Free demo</button>
+    <button data-q="How do I contact you?">📞 Contact</button>
+  </div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatText" placeholder="Type your message…" autocomplete="off">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<script>
+  // ===== Chatbot (rule-based demo — no backend) =====
+  const fab=document.getElementById('chatFab'),panel=document.getElementById('chatPanel'),
+        body=document.getElementById('chatBody'),form=document.getElementById('chatForm'),
+        text=document.getElementById('chatText'),quick=document.getElementById('chatQuick'),
+        closeBtn=document.getElementById('chatClose');
+  let greeted=false;
+
+  function openChat(){
+    panel.classList.add('open');
+    if(!greeted){
+      greeted=true;
+      botSay("👋 Hi! I'm the SV Tech Hub assistant. I can help with courses, fees, placement and demos. What would you like to know?");
+    }
+    text.focus();
+  }
+  function closeChat(){panel.classList.remove('open')}
+  fab.addEventListener('click',()=>panel.classList.contains('open')?closeChat():openChat());
+  closeBtn.addEventListener('click',closeChat);
+
+  function addRow(who,html){
+    const row=document.createElement('div');
+    row.className='msg-row '+who;
+    row.innerHTML='<div class="bubble">'+html+'</div>';
+    body.appendChild(row);
+    body.scrollTop=body.scrollHeight;
+    return row;
+  }
+  function botSay(html){
+    const t=document.createElement('div');
+    t.className='msg-row bot typing';
+    t.innerHTML='<div class="bubble"><span></span><span></span><span></span></div>';
+    body.appendChild(t);body.scrollTop=body.scrollHeight;
+    setTimeout(()=>{t.remove();addRow('bot',html)},650);
+  }
+
+  // Simple keyword rules
+  function reply(q){
+    const m=q.toLowerCase();
+    if(/course|learn|training|teach|class/.test(m))
+      return "We offer 500+ live IT courses 🎯 — Cloud (AWS, Azure, GCP), Data Science, DevOps, Salesforce, ServiceNow, Guidewire, Pega, Java, Python and more. Which area interests you?";
+    if(/fee|cost|price|charge|payment/.test(m))
+      return "Fees vary by course, and we offer flexible payment options 💳. Share your name, course and phone via the <a href='#demo'>demo form</a> and our team will send you a personalised quote.";
+    if(/place|job|hire|career|recruit/.test(m))
+      return "Yes! We have a dedicated placement cell 🤝 with 50+ hiring partners across the USA, India and Canada, plus on-job support after you're hired.";
+    if(/demo|trial|free/.test(m))
+      return "Awesome! 🎓 You can book a <b>free demo class</b> right here — just fill the <a href='#demo'>demo form</a> at the top, and we'll confirm your slot.";
+    if(/contact|call|phone|email|reach|whatsapp/.test(m))
+      return "📞 India: +91-9441803173 · USA/Canada: +1-909-440-6102<br>✉️ info@sktrainings.com · We're available 24/7!";
+    if(/online|classroom|timing|schedule|time/.test(m))
+      return "We offer both online & classroom training with flexible timings 🕘 — learn anytime, anywhere, even on weekends.";
+    if(/support|on.?job/.test(m))
+      return "We provide on-job support 🛠️ — if you're stuck on a real task at work, our experts guide you through it.";
+    if(/hi|hello|hey/.test(m))
+      return "Hello! 😊 How can I help — courses, fees, placement or a free demo?";
+    if(/thank/.test(m))
+      return "You're welcome! 🙌 Anything else I can help you with?";
+    return "Thanks for your message! 🙏 For detailed info, please share your contact via the <a href='#demo'>free demo form</a> or call us at +91-9441803173. (This is a demo assistant.)";
+  }
+
+  function send(q){
+    addRow('user',q.replace(/</g,'&lt;'));
+    botSay(reply(q));
+  }
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const q=text.value.trim();if(!q)return;
+    text.value='';send(q);
+  });
+  quick.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    send(b.dataset.q);
+  });
+</script>
+
+<script>
+  // ===== Scroll-reveal (IntersectionObserver) =====
+  const revealEls = document.querySelectorAll('[data-reveal],[data-stagger]');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries,obs)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          if(en.target.matches('.stats')) en.target.querySelectorAll('[data-count]').forEach(countUp);
+          obs.unobserve(en.target);
+        }
+      });
+    },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(el=>io.observe(el));
+  }else{
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
+
+  // Animated count-up for stat numbers
+  function countUp(el){
+    const target = +el.dataset.count, suffix = el.dataset.suffix||'';
+    const dur = 1100, start = performance.now();
+    function tick(now){
+      const p = Math.min((now-start)/dur,1);
+      const eased = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(target*eased)+suffix;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ===== Scroll progress bar =====
+  const bar = document.getElementById('scrollProgress');
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + '%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+</script>
+
+<script>
+  // Course filtering
+  const tabs = document.querySelectorAll('.tab');
+  const courses = document.querySelectorAll('#courseGrid .course');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      courses.forEach(c=>{
+        c.classList.toggle('hidden', !(cat==='all' || c.dataset.cat===cat));
+      });
+    });
+  });
+</script>
+</body>
+</html>
