@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SV Tech Hub × SK Trainings — IT Course Training & Placement</title>
+<meta name="description" content="One-stop solution for IT course training & placement. Live online and classroom training, on-job support, corporate training and dedicated placement assistance." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --surface:#FFFFFF;
+    --ink:#0E1413;
+    --muted:#5B6664;
+    --accent:#00BFB3;
+    --accent-dark:#03988F;
+    --accent-ink:#02322F;
+    --accent-soft:#E5F7F5;
+    --line:#E7E7E1;
+    --shadow:0 10px 40px -18px rgba(14,20,19,.25);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.08}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+  .muted{color:var(--muted)}
+
+  /* Buttons (carcompany.ai pill style) */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;font-size:15px;
+    padding:13px 26px;border-radius:999px;border:1.5px solid transparent;
+    cursor:pointer;transition:.2s ease;white-space:nowrap;
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-dark);color:#fff;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .btn-sm{padding:9px 18px;font-size:14px}
+
+  /* Nav */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,250,247,.82);
+    backdrop-filter:saturate(150%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:24px;height:70px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:19px}
+  .brand img{height:34px;width:auto}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:-.02em;flex-shrink:0}
+  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+  .nav-links a{color:var(--muted);transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-actions{display:flex;align-items:center;gap:14px}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
+  .switch{width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:.2s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+  .toggle.on .switch{background:var(--accent)}
+  .toggle.on .switch::after{transform:translateX(18px)}
+  .menu-btn{display:none;background:none;border:none;font-size:26px;cursor:pointer;color:var(--ink)}
+
+  /* Hero + scatter stage */
+  .hero{position:relative;padding:46px 0 30px;text-align:center}
+  .hero .eyebrow{margin-bottom:18px}
+  .stage{
+    position:relative;width:100%;height:clamp(220px,40vh,400px);
+    margin:0 auto;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;touch-action:manipulation;
+  }
+  .wordmark{
+    position:relative;display:inline-flex;flex-wrap:nowrap;
+    font-family:'Space Grotesk';font-weight:700;
+    font-size:clamp(56px,15vw,190px);line-height:.9;letter-spacing:-.04em;
+    color:var(--ink);user-select:none;
+  }
+  .ltr{display:inline-block;will-change:transform}
+  .ltr.accent{color:var(--accent)}
+  .hero-canvas{display:block;width:100%;height:100%}
+  .hint{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 16px;margin-top:6px;
+  }
+  .hint .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .tagline{font-size:clamp(22px,3.2vw,34px);font-weight:600;max-width:760px;margin:22px auto 14px}
+  .tagline em{color:var(--accent-dark);font-style:normal}
+  .lede{font-size:18px;max-width:620px;margin:0 auto 28px;color:var(--muted)}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* Stats */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:34px 0}
+  .stat{text-align:center;padding:6px 10px}
+  .stat .n{font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,4vw,42px);color:var(--ink)}
+  .stat .l{font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+  .stat+.stat{border-left:1px solid var(--line)}
+
+  /* Section scaffold */
+  section.block{padding:84px 0}
+  .sec-head{max-width:640px;margin-bottom:42px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{font-size:clamp(30px,4.4vw,46px);margin:12px 0 14px}
+  .sec-head p{font-size:17px;color:var(--muted)}
+
+  /* Features */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+  .feat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+  .feat .ic{width:52px;height:52px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .feat .ic img{width:28px;height:28px;object-fit:contain}
+  .feat h3{font-size:20px;margin-bottom:6px}
+  .feat p{font-size:15px;color:var(--muted)}
+
+  /* Course grid */
+  .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .course{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+  .course:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+  .course .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--accent-soft)}
+  .course .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .course:hover .thumb img{transform:scale(1.06)}
+  .course .body{padding:16px 18px 20px}
+  .course .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-dark)}
+  .course h3{font-size:17px;margin:6px 0 4px}
+  .course .meta{font-size:13px;color:var(--muted)}
+  .course .arrow{margin-top:12px;font-size:14px;font-weight:600;color:var(--accent-dark)}
+
+  /* Services */
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .svc{display:flex;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .svc .num{font-family:'Space Grotesk';font-weight:700;font-size:22px;color:var(--accent);flex-shrink:0}
+  .svc h3{font-size:21px;margin-bottom:6px}
+  .svc p{font-size:15px;color:var(--muted)}
+
+  /* Locations */
+  .loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .loc{border-radius:18px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--surface)}
+  .loc img{width:100%;aspect-ratio:16/11;object-fit:cover}
+  .loc .lb{padding:18px}
+  .loc .lb h3{font-size:19px;display:flex;align-items:center;gap:8px}
+  .loc .lb h3 img{width:22px;height:auto;border-radius:3px}
+  .loc .lb p{font-size:14px;color:var(--muted);margin-top:4px}
+
+  /* Trust band */
+  .trust{background:var(--accent-ink);color:#dff7f4}
+  .trust .sec-head h2{color:#fff}
+  .trust .sec-head p{color:#9fd6d0}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px}
+  .review .stars{color:#ffd166;font-size:16px;letter-spacing:2px;margin-bottom:10px}
+  .review p{font-size:15px;color:#cdeae6}
+  .review .who{margin-top:14px;font-weight:600;color:#fff;font-size:14px}
+  .badges{display:flex;gap:24px;align-items:center;justify-content:center;margin-top:42px;flex-wrap:wrap;opacity:.95}
+  .badges img{height:46px;width:auto;background:#fff;border-radius:8px;padding:4px 8px}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contact-info .row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .contact-info .row img{width:26px;height:auto}
+  .contact-info .row .k{font-weight:600}
+  .contact-info .row .v{color:var(--muted);font-size:15px}
+  form.demo{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+  form.demo h3{font-size:23px;margin-bottom:6px}
+  form.demo p{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--bg)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+  .note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+
+  /* Footer */
+  footer.ft{background:var(--ink);color:#cfd6d4;padding:60px 0 28px}
+  .ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+  .ft .brand{color:#fff;margin-bottom:12px}
+  .ft p{font-size:14px;color:#9aa3a1;max-width:300px}
+  .ft h4{color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .ft ul{list-style:none}
+  .ft ul li{margin-bottom:9px}
+  .ft ul a{color:#9aa3a1;font-size:14px}
+  .ft ul a:hover{color:#fff}
+  .ft-bot{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8a938f}
+
+  /* Chatbot (mock) */
+  .cb-launch{
+    position:fixed;right:22px;bottom:22px;z-index:80;
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;
+    border:none;border-radius:999px;padding:13px 20px;cursor:pointer;
+    box-shadow:0 14px 34px -10px rgba(0,191,179,.6);transition:.2s ease;
+  }
+  .cb-launch:hover{background:var(--accent-dark);color:#fff;transform:translateY(-2px)}
+  .cb-launch .cb-robot{font-size:15px}
+
+  /* CSS robot avatar (self-contained, no images) */
+  .cb-robot{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.3em;
+    width:2em;height:1.6em;border-radius:.5em;background:#fff;flex-shrink:0;font-size:20px;
+    box-shadow:inset 0 -.16em 0 rgba(2,50,47,.10);
+  }
+  .cb-robot::before{content:"";position:absolute;top:-.5em;left:50%;transform:translateX(-50%);width:.16em;height:.4em;background:#fff;border-radius:2px}
+  .cb-robot::after{content:"";position:absolute;top:-.82em;left:50%;transform:translateX(-50%);width:.38em;height:.38em;border-radius:50%;background:var(--accent);box-shadow:0 0 .45em var(--accent)}
+  .cb-robot i{display:block;width:.36em;height:.36em;border-radius:50%;background:var(--accent-ink);animation:cbBlink 3.8s infinite}
+  @keyframes cbBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+  .cb-panel{
+    position:fixed;right:22px;bottom:22px;z-index:81;width:min(380px,calc(100vw - 32px));
+    height:min(560px,calc(100vh - 40px));
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 28px 70px -24px rgba(14,20,19,.45);
+    display:none;flex-direction:column;overflow:hidden;
+    opacity:0;transform:translateY(16px) scale(.98);transition:opacity .2s ease,transform .2s ease;
+  }
+  .cb-panel.open{display:flex;opacity:1;transform:none}
+  .cb-head{background:var(--accent-ink);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .cb-head .cb-mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-family:'Space Grotesk';font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+  .cb-head .cb-t{font-family:'Space Grotesk';font-weight:700;font-size:16px;line-height:1.2}
+  .cb-head .cb-s{font-size:12px;color:#9fd6d0;display:flex;align-items:center;gap:6px}
+  .cb-head .cb-s::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80}
+  .cb-close{margin-left:auto;background:none;border:none;color:#9fd6d0;font-size:22px;cursor:pointer;line-height:1}
+  .cb-close:hover{color:#fff}
+  .cb-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+  .cb-msg{max-width:80%;font-size:14px;line-height:1.5;padding:10px 14px;border-radius:14px;animation:cbIn .25s ease}
+  @keyframes cbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .cb-bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-top-left-radius:4px}
+  .cb-user{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-top-right-radius:4px;font-weight:500}
+  .cb-msg a{color:var(--accent-dark);font-weight:600;text-decoration:underline}
+  .cb-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;background:var(--bg)}
+  .cb-chip{font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border:1px solid #cdeee9;border-radius:999px;padding:7px 13px;cursor:pointer;transition:.15s}
+  .cb-chip:hover{background:var(--accent);color:#fff;border-color:transparent}
+  .cb-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+  .cb-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:14px;background:var(--bg)}
+  .cb-input input:focus{outline:none;border-color:var(--accent)}
+  .cb-send{background:var(--accent);color:var(--accent-ink);border:none;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex-shrink:0;transition:.15s}
+  .cb-send:hover{background:var(--accent-dark);color:#fff}
+  .cb-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;border-top-left-radius:4px}
+  .cb-typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:cbDot 1s infinite}
+  .cb-typing span:nth-child(2){animation-delay:.15s}.cb-typing span:nth-child(3){animation-delay:.3s}
+  @keyframes cbDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  @media(max-width:560px){.cb-panel{right:8px;bottom:8px}.cb-launch{right:14px;bottom:14px}}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media(max-width:980px){
+    .nav-links,.toggle{display:none}
+    .menu-btn{display:block}
+    .stats-grid{grid-template-columns:repeat(3,1fr)}
+    .stat:nth-child(4),.stat:nth-child(5){border-top:1px solid var(--line);padding-top:16px}
+    .stat:nth-child(4){border-left:none}
+    .feat-grid,.courses{grid-template-columns:repeat(2,1fr)}
+    .svc-grid,.contact-grid,.loc-grid,.reviews{grid-template-columns:1fr}
+    .ft-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .feat-grid,.courses{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .ft-top{grid-template-columns:1fr}
+    section.block{padding:60px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hint .dot{animation:none}
+    .cb-robot i{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">SV</span>
+      SV&nbsp;Tech&nbsp;Hub
+    </a>
+    <nav class="nav-links">
+      <a href="#trending">Courses</a>
+      <a href="#services">On-Job Support</a>
+      <a href="#services">Corporate</a>
+      <a href="#locations">Locations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="toggle" id="gravityToggle" title="Toggle Gravity Mode">
+        <span>Gravity</span><span class="switch"></span>
+      </div>
+      <a href="#contact" class="btn btn-primary btn-sm">Get Free Demo</a>
+      <button class="menu-btn" aria-label="menu">≡</button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ============ HERO (scatter) ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">SV Tech Hub × SK Trainings</div>
+
+    <div class="stage" id="stage" title="Hover / tap — the granules ripple away">
+      <canvas id="heroCanvas" class="hero-canvas" role="img" aria-label="SV TECH HUB"></canvas>
+    </div>
+
+    <div class="hint"><span class="dot"></span> Hover the name — the granules ripple away</div>
+
+    <p class="tagline">One-stop solution for <em>IT course training</em> &amp; <em>placement</em>.</p>
+    <p class="lede">Live, interactive online &amp; classroom training from real-time industry experts —
+      with on-job support, corporate programs and a dedicated placement cell across India, USA &amp; Canada.</p>
+    <div class="hero-cta">
+      <a href="#trending" class="btn btn-primary">Explore Courses</a>
+      <a href="#contact" class="btn btn-ghost">Book a Free Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="n">50,000+</div><div class="l">Trainees trained</div></div>
+      <div class="stat"><div class="n">500+</div><div class="l">Courses</div></div>
+      <div class="stat"><div class="n">10K+</div><div class="l">Online students</div></div>
+      <div class="stat"><div class="n">95%</div><div class="l">Positive feedback</div></div>
+      <div class="stat"><div class="n">50+</div><div class="l">Hiring partners</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHY US ============ -->
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="eyebrow">Why learn with us</div>
+      <h2>Training built to get you hired</h2>
+      <p>Everything from both SV Tech Hub and SK Trainings, under one roof.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="ic"><img src="https://sktrainings.com/icons/key1.png" alt="" onerror="this.parentNode.textContent='🎓'"></div>
+        <h3>Industry-expert trainers</h3>
+        <p>Learn from real-time professionals with 10+ years of hands-on industry experience.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><img src="https://sktrainings.com/icons/key2.png" alt="" onerror="this.parentNode.textContent='🕒'"></div>
+        <h3>Flexible timings</h3>
+        <p>Online and classroom batches you can fit around work — learn anytime, anywhere.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><img src="https://sktrainings.com/icons/key3.png" alt="" onerror="this.parentNode.textContent='🛠️'"></div>
+        <h3>Live projects</h3>
+        <p>Real-time project experience so you graduate with practical, demonstrable skills.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><img src="https://sktrainings.com/icons/key4.png" alt="" onerror="this.parentNode.textContent='💼'"></div>
+        <h3>Dedicated placement cell</h3>
+        <p>Resume prep, mock interviews and 50+ hiring partners for genuine job assistance.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><img src="https://sktrainings.com/icons/key5.png" alt="" onerror="this.parentNode.textContent='🤝'"></div>
+        <h3>On-job support</h3>
+        <p>Stuck on the job? Our experts support you on live tasks after you're placed.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><img src="https://sktrainings.com/icons/key6.png" alt="" onerror="this.parentNode.textContent='📞'"></div>
+        <h3>24/7 support</h3>
+        <p>Round-the-clock learner support and free demo sessions before you enroll.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRENDING COURSES ============ -->
+<section class="block" id="trending" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Trending now</div>
+      <h2>Trending courses</h2>
+      <p>The technologies employers are hiring for right now.</p>
+    </div>
+    <div class="courses" id="trendingGrid"></div>
+  </div>
+</section>
+
+<!-- ============ POPULAR COURSES ============ -->
+<section class="block" id="popular">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Always in demand</div>
+      <h2>Popular courses</h2>
+      <p>Career-proven tracks with strong placement records.</p>
+    </div>
+    <div class="courses" id="popularGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="block" id="services" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="eyebrow">What we offer</div>
+      <h2>More than just courses</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="num">01</div><div><h3>Online training</h3><p>Live, interactive instructor-led classes delivered online with recordings and 24/7 support.</p></div></div>
+      <div class="svc reveal"><div class="num">02</div><div><h3>Classroom training</h3><p>In-person batches at our centres for hands-on, mentor-led learning.</p></div></div>
+      <div class="svc reveal"><div class="num">03</div><div><h3>Corporate training</h3><p>Custom upskilling programs for teams, tailored to your tech stack and timelines.</p></div></div>
+      <div class="svc reveal"><div class="num">04</div><div><h3>On-job support</h3><p>Expert help on real work tasks and projects once you're placed in your role.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATIONS ============ -->
+<section class="block" id="locations">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="eyebrow">Global presence</div>
+      <h2>Find us across 3 countries</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc reveal">
+        <img src="https://sktrainings.com/assets/img/hyderabad.jpg" alt="Hyderabad" onerror="this.style.display='none'">
+        <div class="lb"><h3><img src="https://sktrainings.com/icons/india.png" alt="IN" onerror="this.style.display='none'"> Hyderabad, India</h3>
+        <p>Plot 111, Road 6, Subhodaya Colony</p></div>
+      </div>
+      <div class="loc reveal">
+        <img src="https://sktrainings.com/assets/img/usa.jpg" alt="USA" onerror="this.style.display='none'">
+        <div class="lb"><h3><img src="https://sktrainings.com/icons/usa.png" alt="US" onerror="this.style.display='none'"> Irving, Texas, USA</h3>
+        <p>3317 Finley Road, Suite 253</p></div>
+      </div>
+      <div class="loc reveal">
+        <img src="https://sktrainings.com/assets/img/Canada.jpg" alt="Canada" onerror="this.style.display='none'">
+        <div class="lb"><h3><img src="https://sktrainings.com/icons/canada.png" alt="CA" onerror="this.style.display='none'"> Markham, Ontario, Canada</h3>
+        <p>7050 Woodbine Ave #306</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="block trust" id="trust">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="eyebrow" style="color:#7fe3da">Loved by learners</div>
+      <h2>35,000+ success stories &amp; counting</h2>
+      <p>Real reviews from trainees now working across the USA and worldwide.</p>
+    </div>
+    <div class="reviews">
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“The trainer's real-time experience made all the difference. I landed a role in the USA within months of finishing.”</p><div class="who">— Guidewire trainee</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Structured, professional and supportive. On-job support helped me survive my first project at work.”</p><div class="who">— DevOps trainee</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Flexible timings let me upskill while working full-time. The placement cell genuinely got me interviews.”</p><div class="who">— Salesforce trainee</div></div>
+    </div>
+    <div class="badges">
+      <img src="https://sktrainings.com/assets/img/google_reviews.png" alt="Google Reviews" onerror="this.style.display='none'">
+      <img src="https://sktrainings.com/assets/img/trust_pilot.png" alt="Trustpilot" onerror="this.style.display='none'">
+      <img src="https://sktrainings.com/assets/img/facebook-badge.jpg" alt="Facebook" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="block" id="contact" style="background:var(--surface);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Get started</div>
+      <h2>Book your free demo</h2>
+      <p>Talk to a course advisor and sit in on a live class — no commitment.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="row"><img src="https://sktrainings.com/icons/india.png" alt="" onerror="this.style.display='none'"><div><div class="k">India</div><div class="v">+91-9441803173</div></div></div>
+        <div class="row"><img src="https://sktrainings.com/icons/usa.png" alt="" onerror="this.style.display='none'"><div><div class="k">USA</div><div class="v">+1-909-440-6102</div></div></div>
+        <div class="row"><img src="https://sktrainings.com/icons/mail.png" alt="" onerror="this.style.display='none'"><div><div class="k">Email</div><div class="v">info@sktrainings.com &nbsp;·&nbsp; support@svtechhub.com</div></div></div>
+        <div class="row"><img src="https://sktrainings.com/icons/canada.png" alt="" onerror="this.style.display='none'"><div><div class="k">Support</div><div class="v">24/7 learner support · Free demo sessions</div></div></div>
+      </div>
+      <form class="demo reveal" onsubmit="event.preventDefault();this.querySelector('.note').textContent='✅ Demo mock — in production this submits to your CRM.';">
+        <h3>Register for a free demo</h3>
+        <p>We'll call you back to schedule your slot.</p>
+        <div class="field"><label>Full name</label><input type="text" placeholder="Your name" required></div>
+        <div class="field"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 / +1 …" required></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="you@email.com" required></div>
+        <div class="field"><label>Course of interest</label>
+          <select><option>Guidewire</option><option>Python / Data Science</option><option>DevOps</option><option>Salesforce</option><option>ServiceNow</option><option>Pega</option><option>MuleSoft</option><option>AWS</option><option>Other</option></select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Request Free Demo</button>
+        <div class="note">No spam — your details stay private.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <div class="brand" style="font-family:'Space Grotesk';font-weight:700;font-size:20px">SV Tech Hub <span style="color:var(--accent)">×</span> SK Trainings</div>
+        <p>One-stop solution for IT course training &amp; placement. Live online and classroom training, on-job support, corporate programs and dedicated placement assistance.</p>
+      </div>
+      <div><h4>Courses</h4><ul><li><a href="#trending">Trending</a></li><li><a href="#popular">Popular</a></li><li><a href="#trending">All courses</a></li><li><a href="#contact">Free demo</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#services">Services</a></li><li><a href="#services">Corporate</a></li><li><a href="#locations">Locations</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Reach us</h4><ul><li><a href="tel:+919441803173">+91-9441803173</a></li><li><a href="tel:+19094406102">+1-909-440-6102</a></li><li><a href="mailto:info@sktrainings.com">info@sktrainings.com</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 SV Tech Hub × SK Trainings. All rights reserved.</span>
+      <span>Client-approval mockup · imagery hotlinked from source sites</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CHATBOT (mock — front-end only) ============ -->
+<button class="cb-launch" id="cbLaunch" aria-label="Open SV AI Bot chat">
+  <span class="cb-robot"><i></i><i></i></span> Chat with SV AI Bot
+</button>
+<div class="cb-panel" id="cbPanel" role="dialog" aria-label="SV AI Bot chat">
+  <div class="cb-head">
+    <div class="cb-robot"><i></i><i></i></div>
+    <div>
+      <div class="cb-t">SV AI Bot</div>
+      <div class="cb-s">Online · replies instantly</div>
+    </div>
+    <button class="cb-close" id="cbClose" aria-label="Close chat">×</button>
+  </div>
+  <div class="cb-body" id="cbBody"></div>
+  <div class="cb-chips" id="cbChips"></div>
+  <form class="cb-input" id="cbForm">
+    <input id="cbText" type="text" placeholder="Ask about courses, fees, demo…" autocomplete="off" aria-label="Message">
+    <button class="cb-send" type="submit" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<script>
+/* ---------------- Course data (real thumbnails from both sites) ---------------- */
+const TRENDING = [
+  {t:'Guidewire',  i:'https://svtechhub.com/images/online-course/gd.jpg',         d:'Insurance platform'},
+  {t:'Python · Django', i:'https://svtechhub.com/images/online-course/python.jpg',d:'Programming'},
+  {t:'Pega',       i:'https://svtechhub.com/images/online-course/pega.jpg',       d:'BPM / low-code'},
+  {t:'MuleSoft',   i:'https://svtechhub.com/images/online-course/mule.jpg',       d:'Integration'},
+  {t:'SCCM',       i:'https://svtechhub.com/images/online-course/sccm.jpg',       d:'Endpoint mgmt'},
+  {t:'Adobe AEM',  i:'https://svtechhub.com/images/online-course/aemm.jpg',       d:'CMS'},
+  {t:'Data Science',i:'https://svtechhub.com/images/online-course/datasciencec.jpg',d:'Analytics & ML'},
+  {t:'DevOps',     i:'https://svtechhub.com/images/online-course/devops.jpg',     d:'CI/CD & cloud'},
+];
+const POPULAR = [
+  {t:'Salesforce', i:'https://svtechhub.com/images/online-course/salesforce.jpg', d:'CRM'},
+  {t:'ServiceNow', i:'https://svtechhub.com/images/online-course/servicen.jpg',   d:'ITSM'},
+  {t:'Selenium',   i:'https://svtechhub.com/images/online-course/selenim.jpg',    d:'Test automation'},
+  {t:'AWS',        i:'https://sktrainings.com/assets/img/aws-training-hydrabad.jpg',d:'Cloud'},
+  {t:'Tableau',    i:'https://sktrainings.com/assets/img/tableau-training.jpg',   d:'BI & viz'},
+  {t:'Java',       i:'https://sktrainings.com/assets/img/java-training.jpg',      d:'Programming'},
+  {t:'.NET',       i:'https://sktrainings.com/assets/img/dotnet-training.jpg',    d:'Microsoft stack'},
+  {t:'SAP Hybris', i:'https://sktrainings.com/assets/img/sap-hybris-billing-training-hydrabad.jpg',d:'E-commerce'},
+];
+function card(c,tag){
+  return `<article class="course reveal">
+    <div class="thumb"><img src="${c.i}" alt="${c.t}" loading="lazy"
+      onerror="this.parentNode.style.background='linear-gradient(135deg,#00BFB3,#02322F)';this.remove()"></div>
+    <div class="body"><div class="tag">${tag}</div><h3>${c.t}</h3>
+    <div class="meta">${c.d} · Online &amp; classroom</div>
+    <div class="arrow">View course →</div></div>
+  </article>`;
+}
+document.getElementById('trendingGrid').innerHTML = TRENDING.map(c=>card(c,'Trending')).join('');
+document.getElementById('popularGrid').innerHTML  = POPULAR.map(c=>card(c,'Popular')).join('');
+
+/* ---------------- Scroll reveal ---------------- */
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------------- Hero granular wordmark (dependency-free particle text) ----------------
+   "SV TECH HUB" is rasterised to an offscreen canvas, then sampled into a grid of
+   small granules. The granules rest exactly on the glyphs (static & readable); the
+   cursor repels nearby granules (ripple) and a spring pulls each one home. The
+   Gravity toggle drops every granule and lets it pile; toggling off reforms the word. */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const stage  = document.getElementById('stage');
+  const canvas = document.getElementById('heroCanvas');
+  const ctx    = canvas.getContext('2d');
+
+  const INK=[14,20,19], ACCENT=[0,191,179];
+  let parts=[], W=0, H=0, dpr=1, raf=null, gravityMode=false;
+  const mouse={x:-9999,y:-9999,active:false};
+
+  // tuning
+  const SPRING=0.085, DAMP=0.80;          // spring-home strength / velocity damping
+  const REPEL_R=48, REPEL_F=0.8;          // cursor influence radius (px) / push force
+  const GRAV=0.45, BOUNCE=0.55, FRICT=0.99;
+
+  function colorFor(r,g,b){
+    // classify each sampled granule as ink or accent (crisp 2-tone, fast batching)
+    const da=(r-ACCENT[0])**2+(g-ACCENT[1])**2+(b-ACCENT[2])**2;
+    const di=(r-INK[0])**2+(g-INK[1])**2+(b-INK[2])**2;
+    return da<di ? 'a' : 'i';
+  }
+
+  function build(){
+    const rect = stage.getBoundingClientRect();
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    canvas.width=W*dpr; canvas.height=H*dpr;
+    canvas.style.width=W+'px'; canvas.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    // 1) rasterise the wordmark on an offscreen canvas (SV + TECH[teal] + HUB)
+    const off=document.createElement('canvas'); off.width=W; off.height=H;
+    const o=off.getContext('2d');
+    const fontSize=Math.min(H*0.80, W*0.178);
+    o.font=`700 ${fontSize}px 'Space Grotesk','Inter',sans-serif`;
+    o.textAlign='left'; o.textBaseline='middle';
+    const wSV=o.measureText('SV').width, wTE=o.measureText('TECH').width, wHB=o.measureText('HUB').width;
+    const gapW=fontSize*0.06, total=wSV+wTE+wHB+gapW*2;
+    let x=(W-total)/2; const cy=H/2;
+    o.fillStyle='#0E1413'; o.fillText('SV',x,cy);   x+=wSV+gapW;
+    o.fillStyle='#00BFB3'; o.fillText('TECH',x,cy); x+=wTE+gapW;
+    o.fillStyle='#0E1413'; o.fillText('HUB',x,cy);
+
+    // 2) sample opaque pixels into granules
+    const data=o.getImageData(0,0,W,H).data;
+    const step=Math.max(2, Math.round(fontSize/52));   // granule spacing → density (smaller = denser)
+    const r=Math.max(0.9, step*0.42);                  // granule radius (smaller granules)
+    const next=[];
+    for(let yy=0; yy<H; yy+=step){
+      for(let xx=0; xx<W; xx+=step){
+        const idx=(yy*W+xx)*4;
+        if(data[idx+3]>130){
+          next.push({hx:xx+0.5, hy:yy+0.5, x:xx+0.5, y:yy+0.5, vx:0, vy:0, r,
+                     c:colorFor(data[idx],data[idx+1],data[idx+2])});
+        }
+      }
+    }
+    parts=next;
+    draw();
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // two batched passes (ink, accent) → one fillStyle change total
+    for(const tone of ['i','a']){
+      ctx.fillStyle = tone==='a' ? '#00BFB3' : '#0E1413';
+      ctx.beginPath();
+      for(const p of parts){
+        if(p.c!==tone) continue;
+        ctx.moveTo(p.x+p.r, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      }
+      ctx.fill();
+    }
+  }
+
+  function step(){
+    let moving=false;
+    const r2=REPEL_R*REPEL_R;
+    for(const p of parts){
+      // cursor repulsion (ripple)
+      if(mouse.active){
+        const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+        if(d2<r2){ const d=Math.sqrt(d2)||1; const f=(1-d/REPEL_R)*REPEL_R*REPEL_F/d; p.vx+=dx*f; p.vy+=dy*f; }
+      }
+      if(gravityMode){
+        p.vy+=GRAV; p.vx*=FRICT;
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<p.r){p.x=p.r;p.vx*=-BOUNCE;} else if(p.x>W-p.r){p.x=W-p.r;p.vx*=-BOUNCE;}
+        if(p.y>H-p.r){p.y=H-p.r;p.vy*=-BOUNCE;p.vx*=0.92;}
+        moving=true;
+      } else {
+        // spring back to home granule position
+        p.vx=(p.vx+(p.hx-p.x)*SPRING)*DAMP;
+        p.vy=(p.vy+(p.hy-p.y)*SPRING)*DAMP;
+        p.x+=p.vx; p.y+=p.vy;
+        if(Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.x-p.hx)+Math.abs(p.y-p.hy)>0.25) moving=true;
+      }
+    }
+    draw();
+    return moving;
+  }
+
+  function run(){
+    if(raf||reduce) return;
+    raf=requestAnimationFrame(function tick(){
+      const moving=step();
+      if(moving || mouse.active || gravityMode){ raf=requestAnimationFrame(tick); }
+      else { raf=null; }                 // fully settled & idle → stop the loop
+    });
+  }
+
+  // Pointer events
+  function setMouse(cx,cy){ const sr=stage.getBoundingClientRect(); mouse.x=cx-sr.left; mouse.y=cy-sr.top; mouse.active=true; run(); }
+  stage.addEventListener('mousemove', e=>setMouse(e.clientX,e.clientY));
+  stage.addEventListener('mouseleave',()=>{ mouse.active=false; run(); });
+  stage.addEventListener('touchmove', e=>{ const t=e.touches[0]; setMouse(t.clientX,t.clientY); },{passive:true});
+  stage.addEventListener('touchstart',e=>{ const t=e.touches[0]; setMouse(t.clientX,t.clientY); },{passive:true});
+  stage.addEventListener('touchend', ()=>{ mouse.active=false; run(); });
+
+  // Gravity mode toggle
+  const gt=document.getElementById('gravityToggle');
+  gt.addEventListener('click',()=>{ gravityMode=!gravityMode; gt.classList.toggle('on',gravityMode); run(); });
+
+  // Build / rebuild (after fonts so glyph metrics are correct)
+  build();
+  window.addEventListener('load', build);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(build); }
+  let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(!gravityMode){ build(); run(); } },200); });
+})();
+
+/* ---------------- Mock chatbot (front-end only, no backend) ----------------
+   Keyword-matched canned answers built from the real SV Tech Hub × SK Trainings
+   content. For the client demo only — production should wire this to a real bot/CRM. */
+(function(){
+  const launch=document.getElementById('cbLaunch');
+  const panel =document.getElementById('cbPanel');
+  const closeB=document.getElementById('cbClose');
+  const body  =document.getElementById('cbBody');
+  const chipsB=document.getElementById('cbChips');
+  const form  =document.getElementById('cbForm');
+  const input =document.getElementById('cbText');
+  let greeted=false;
+
+  const QUICK=['Courses','Fees & demo','Locations','Placement','Contact'];
+
+  // Intent rules — first match wins
+  const RULES=[
+    {k:['course','courses','training','learn','technolog','catalog'],
+     a:"We offer <b>500+ IT courses</b> across both brands — trending tracks include <b>Guidewire, Python/Data Science, DevOps, Salesforce, ServiceNow, Pega, MuleSoft, AWS</b> and more. Every course runs <b>online & classroom</b>. Want me to recommend one for your goal?"},
+    {k:['guidewire'], a:"<b>Guidewire</b> is one of our most popular tracks — strong demand in the US insurance sector. It's instructor-led (online or classroom) with live projects, on-job support and placement help. Shall I book you a free demo?"},
+    {k:['fee','fees','price','cost','charge','how much'],
+     a:"Course fees depend on the track and batch type (online vs classroom). The quickest way is a <b>free demo + counselling call</b> where an advisor shares the exact fee and schedule. Want me to set that up?"},
+    {k:['demo','free','trial','register','enroll','enrol','join','book'],
+     a:"Great! You can <b>book a free demo</b> with no commitment — just fill the short form in our <a href='#contact'>Book your free demo</a> section, or share your name, phone & course of interest here and an advisor will call you back."},
+    {k:['placement','job','hire','hiring','career','interview','resume'],
+     a:"We run a <b>dedicated placement cell</b>: resume prep, mock interviews and <b>50+ hiring partners</b>. We've supported <b>35,000+ success stories</b> — many trainees now work across the USA. Plus <b>on-job support</b> after you're placed."},
+    {k:['location','where','address','center','centre','office','branch','city','country'],
+     a:"We're across <b>3 countries</b>:<br>🇮🇳 <b>Hyderabad, India</b> — Plot 111, Road 6, Subhodaya Colony<br>🇺🇸 <b>Irving, Texas, USA</b> — 3317 Finley Road, Suite 253<br>🇨🇦 <b>Markham, Ontario, Canada</b> — 7050 Woodbine Ave #306"},
+    {k:['contact','phone','call','number','email','reach','whatsapp'],
+     a:"You can reach us anytime:<br>📞 India <b>+91-9441803173</b><br>📞 USA <b>+1-909-440-6102</b><br>✉️ <b>info@sktrainings.com</b> · <b>support@svtechhub.com</b><br>Support is <b>24/7</b>."},
+    {k:['online','classroom','mode','remote','offline'],
+     a:"Both! Every track is available as <b>live online</b> (interactive, with recordings) and <b>classroom</b> batches at our centres. You can pick whatever fits your schedule."},
+    {k:['corporate','team','company','upskill','bulk'],
+     a:"Yes — we deliver <b>corporate training</b>: custom upskilling programs tailored to your team's tech stack and timelines. Share your requirement and we'll put together a plan."},
+    {k:['timing','schedule','time','batch','weekend','flexible'],
+     a:"We have <b>flexible timings</b> — weekday and weekend batches, online and classroom, so you can learn around your job. Tell me your preferred slot and I'll check availability."},
+    {k:['hi','hello','hey','greet','good morning','good evening'],
+     a:"Hi there! 👋 I'm <b>SV AI Bot</b>. I can help with courses, fees, demos, placement and locations. What would you like to know?"},
+    {k:['thank','thanks','great','awesome','ok','cool'],
+     a:"You're welcome! 😊 Anything else — courses, a free demo, or placement details?"}
+  ];
+  const FALLBACK="I can help with <b>courses, fees, free demos, placement and locations</b>. Try one of the quick options below, or call <b>+91-9441803173</b> / <b>+1-909-440-6102</b>.";
+
+  function answer(text){
+    const t=text.toLowerCase();
+    for(const r of RULES){ if(r.k.some(k=>t.includes(k))) return r.a; }
+    return FALLBACK;
+  }
+
+  function scrollDown(){ body.scrollTop=body.scrollHeight; }
+  function addMsg(html,who){
+    const d=document.createElement('div');
+    d.className='cb-msg '+(who==='user'?'cb-user':'cb-bot');
+    d.innerHTML=html; body.appendChild(d); scrollDown();
+  }
+  function botReply(html){
+    const t=document.createElement('div');
+    t.className='cb-typing'; t.innerHTML='<span></span><span></span><span></span>';
+    body.appendChild(t); scrollDown();
+    setTimeout(()=>{ t.remove(); addMsg(html,'bot'); }, 650);
+  }
+  function renderChips(){
+    chipsB.innerHTML='';
+    QUICK.forEach(label=>{
+      const c=document.createElement('button');
+      c.type='button'; c.className='cb-chip'; c.textContent=label;
+      c.addEventListener('click',()=>send(label));
+      chipsB.appendChild(c);
+    });
+  }
+  function send(text){
+    text=(text||'').trim(); if(!text) return;
+    addMsg(text,'user'); input.value='';
+    botReply(answer(text));
+  }
+
+  function open(){
+    panel.classList.add('open'); launch.style.display='none';
+    if(!greeted){
+      greeted=true; renderChips();
+      botReply("👋 Welcome to <b>SV Tech Hub × SK Trainings</b>! I'm <b>SV AI Bot</b> 🤖 — ask me about our <b>500+ courses</b>, fees, a <b>free demo</b>, placement or our locations.");
+    }
+    setTimeout(()=>input.focus(),250);
+  }
+  function close(){ panel.classList.remove('open'); launch.style.display='inline-flex'; }
+
+  launch.addEventListener('click',open);
+  closeB.addEventListener('click',close);
+  form.addEventListener('submit',e=>{ e.preventDefault(); send(input.value); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && panel.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
